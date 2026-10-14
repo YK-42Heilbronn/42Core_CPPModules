@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:23 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/09 19:34:12 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/14 12:32:16 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@ Resources:
 	cout: https://cplusplus.com/doc/oldtutorial/basic_io/
 	implementation:
 		- https://www.geeksforgeeks.org/cpp/command-line-arguments-in-cpp/
+		- https://www.geeksforgeeks.org/cpp/convert-cpp-string-to-uppercase/
 
 Details:
 	cout:
