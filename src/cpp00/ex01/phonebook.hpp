@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:27:29 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/16 18:34:50 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/17 00:34:25 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <cctype>
 #include <string>
 #include <sstream>
+#include <cstdlib>
 
 /*
 class member:
@@ -33,7 +34,9 @@ namespace phonebook {
 	class Contact {
 		public:
 			std::string first_name, last_name, nick_name, darkest_secret;
-			int index, phone_number;
+			int index;
+			long phone_number;
+			Contact();
 			Contact(std::string, std::string, std::string, std::string, int, int);
 			// ~Contact();
 			void display_contact();
@@ -41,32 +44,49 @@ namespace phonebook {
 			// void display_field_in_line(string);
 	};
 
-	// class Phonebook {
-	// 	private:
-	// 		Contact contacts[8];
-	// 		std::string command[3] = {"ADD", "SEARCH", "EXIT"};
-	// 		void display_contacts();
-	// 		void prompt_index_entry();
-	// 		void display_contact(int);
-			// void display_column_names();
-	// 	public:
-	// 		void search();
-	// 		void add();  // (Contact)
-	// 	// Phonebook() {
-	// 	// 	// contacts = new Contact;
-	// 	// }
-	// 	// ~Phonebook() {
-	// 	// 	delete contacts;
-	// 	// }
-	// }phonerecord;
+	class Phonebook {
+		private:
+			int index;
+			int size;
+			bool is_full;
+			// std::string commands[3];
+			Contact contacts[8];
+			void display_contact_in_format(Contact contact);
+			void display_column_names();
+			// void prompt_index_entry();
+			void search_contacts();
+			void add_contact();  // (Contact)
+			// void remove_contact();
+			// void display_contact(int);
+			// int get_last_saved_contact_index();
+		public:
+			Phonebook(int);
+			void display_contacts();
+			int execute_cmd(std::string command);
+		
+		// ~Phonebook() {
+		// 	delete contacts;
+		// }
+	};
 
 }
 
-// parser.cpp
-void user_prompt();
+// Define ANSI Escape Codes for text styling
+const std::string RESET   = "\033[0m";
+const std::string RED     = "\033[31m";
+const std::string GREEN   = "\033[32m";
+const std::string YELLOW  = "\033[33m";
+const std::string BLUE    = "\033[34m";
+const std::string MAGENTA = "\033[35m";
+const std::string CYAN    = "\033[36m";
+const std::string BOLD    = "\033[1m";
 
-// classes.cpp
-void display_field(std::string f_value);
+// parser.cpp
+void user_prompt(phonebook::Phonebook *phonerecord);
+std::string user_input(std::string field_name);
+
+// utils.cpp
+void display_field(std::string f_value, int color, std::string COLOR);
 // void display_column_names();
 // void display_contact_in_format(phonebook::Contact contact);
 std::string intTostring(int value);

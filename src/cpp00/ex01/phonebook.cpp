@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:23 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/14 12:33:06 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/17 00:21:50 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,15 +32,9 @@ using namespace phonebook;
 /*
 in C++ cout does not converts int to char as in C
 */
-void print_str_upper_case(char *argv)
+int exit_program()
 {
-	int i = 0;
-	char c;
-	while (argv[i])
-	{
-		c = argv[i++];
-		cout << (char)std::toupper(c);
-	}
+	return (0);
 }
 
 int main(int argc, char *argv[])
@@ -48,15 +42,17 @@ int main(int argc, char *argv[])
 	// int i = 1;
 	// char command[100];
 	(void)argv;
+	Phonebook phonerecord(8);
 
 	if (argc == 1)
 	{
-		user_prompt();
+		user_prompt(&phonerecord);
 	}
 	else
 	{
 		cout << "no command line arguments are accepted" <<endl;
 	}
+	exit_program();
 }
 
 

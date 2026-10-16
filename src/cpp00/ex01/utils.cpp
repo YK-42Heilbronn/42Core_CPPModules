@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:17:08 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/16 18:17:41 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/17 00:29:52 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,13 @@ if <10
 else
 	print truncated string with dot at the end
 */
-void display_field(string f_value) {
+void display_field(string f_value, int color, string COLOR) {
 	if (f_value.length() > 10)
 	{
-		cout << f_value.substr(0, 8) << ".";
+		if (color)
+			cout << COLOR << f_value.substr(0, 8) << "." << RESET;
+		else
+			cout << f_value.substr(0, 8) << ".";
 	}
 	else
 	{
@@ -74,7 +77,10 @@ void display_field(string f_value) {
 		{
 			f_value.append(" ");
 		}
-		cout << f_value;
+		if (color)
+			cout << COLOR << f_value << RESET;
+		else
+			cout << f_value;
 	}
 }
 

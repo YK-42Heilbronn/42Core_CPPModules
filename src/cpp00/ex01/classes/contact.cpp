@@ -3,16 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   contact.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:46 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/16 18:31:16 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/17 00:37:05 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../phonebook.hpp"
 using namespace phonebook;
 using namespace std;
+
+Contact::Contact()
+{
+	Contact::first_name = "";
+	Contact::last_name = "";
+	Contact::nick_name = "";
+	Contact::darkest_secret = "";
+	Contact::index = 0;
+	Contact::phone_number = 0;
+}
 
 Contact::Contact(string f_name, string l_name, string n_name, string d_secret, int ind, int ph_number)
 {
@@ -32,19 +42,19 @@ Contact::Contact(string f_name, string l_name, string n_name, string d_secret, i
 
 void Contact::display_contact()
 {
-	cout << "first name: ";
-	display_field(Contact::first_name);
+	cout << RED << "first name: " << RESET;
+	display_field(Contact::first_name, 1, GREEN);
 	cout <<endl;
-	cout << "last name: ";
-	display_field(Contact::last_name);
+	cout << RED << "last name: " << RESET;
+	display_field(Contact::last_name, 1, GREEN);
 	cout <<endl;
-	cout << "nick name: ";
-	display_field(Contact::nick_name);
+	cout << RED << "nick name: " << RESET;
+	display_field(Contact::nick_name, 1, GREEN);
 	cout <<endl;
-	cout << "darkest secret: ";
-	display_field(Contact::darkest_secret);
+	cout << RED << "darkest secret: " << RESET;
+	display_field(Contact::darkest_secret, 1, GREEN);
 	cout <<endl;
-	cout << "phone number: ";
-	display_field(intTostring(Contact::phone_number));
+	cout << RED << "phone number: " << RESET;
+	display_field(intTostring(Contact::phone_number), 1, GREEN);
 	cout <<endl;
 }

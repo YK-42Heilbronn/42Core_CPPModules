@@ -3,30 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   parser.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:57:38 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/14 12:26:45 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/17 00:33:53 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "phonebook.hpp"
 using namespace std;
+using namespace phonebook;
 
-void user_prompt()
+void user_prompt(Phonebook *phonerecord)
 {
-	char command[100];
+	string command;
+	
 	while (1)
 	{
 		cin >> command;
-		cout << command <<endl;
-		if (strncmp(command, "EXIT", strlen("EXIT")) == 0)
+		// cout << command <<endl;
+		if (phonerecord->execute_cmd(command) == 1)
 			break;
-		else if (strncmp(command, "SEARCH", strlen("SEARCH")) == 0)
-			phonebook::phonerecord.search();
-		else if (strncmp(command, "ADD", strlen("ADD")) == 0)
-			phonebook::phonerecord.add();
-		else
-			cout << "program accepts following 3 commands: [ADD, SEARCH, EXIT]" <<endl;
 	}
 }
+
+string user_input(string field_name)
+{
+	string input;
+	
+	cout << YELLOW << "Enter " << field_name << " :" << RESET;
+	cin >> input;
+
+	return input;
+}
+
