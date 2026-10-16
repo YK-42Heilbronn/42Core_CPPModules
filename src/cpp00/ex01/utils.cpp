@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   classes.cpp                                        :+:      :+:    :+:   */
+/*   utils.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:17:08 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/14 14:55:38 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/16 18:17:41 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ command: add
 
 command: search
 	- display all contacts as following format
-		|index |first name |last name |nickname |
+		|index |first name |last name |nick name|
 		|0     |...        |...       |...      |
 		|1     |...        |...       |...      |
 		|...   |...        |...       |...      |
@@ -47,6 +47,15 @@ command: other than above 3 commands
 
 */
 
+string intTostring(int value)
+{
+	stringstream str_stream;
+
+	// cout << str_stream.str() <<endl;
+	str_stream << value;
+	return str_stream.str();
+}
+
 /*
 10char long
 if <10
@@ -57,37 +66,19 @@ else
 void display_field(string f_value) {
 	if (f_value.length() > 10)
 	{
-		cout << "|" << f_value.substr(0, 8) << ".";
+		cout << f_value.substr(0, 8) << ".";
 	}
 	else
 	{
-		while (f_value.length() == 10)
+		while (f_value.length() < 10)
 		{
 			f_value.append(" ");
 		}
-		cout << "|" << f_value;
+		cout << f_value;
 	}
-	cout << "\n";
 }
 
-// void display_contact(Contact contact) {
-	
-// }
 
-// void Phonebook::display_contacts() {
-// 	int i;
 
-// 	i = 0;
-// 	cout << "|index  |"
-// 	while (i < 8) {
-// 		cout << "|"
-// 	}
-// }
 
-// void Phonebook::search(){
-	
-// }
 
-// void Phonebook::add() {
-
-// }
