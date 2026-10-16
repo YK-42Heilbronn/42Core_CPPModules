@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   classes.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
+/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:17:08 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/14 13:48:55 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/14 14:55:38 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,30 +55,39 @@ else
 	print truncated string with dot at the end
 */
 void display_field(string f_value) {
-	if (f_value.strlen() > 10)
+	if (f_value.length() > 10)
 	{
+		cout << "|" << f_value.substr(0, 8) << ".";
+	}
+	else
+	{
+		while (f_value.length() == 10)
+		{
+			f_value.append(" ");
+		}
 		cout << "|" << f_value;
 	}
+	cout << "\n";
 }
 
-void display_contact(Contact contact) {
-
-}
-
-void Phonebook::display_contacts() {
-	int i;
-
-	i = 0;
-	cout << "|index  |"
-	while (i < 8) {
-		cout << "|"
-	}
-}
-
-void Phonebook::search(){
+// void display_contact(Contact contact) {
 	
-}
+// }
 
-void Phonebook::add() {
+// void Phonebook::display_contacts() {
+// 	int i;
 
-}
+// 	i = 0;
+// 	cout << "|index  |"
+// 	while (i < 8) {
+// 		cout << "|"
+// 	}
+// }
+
+// void Phonebook::search(){
+	
+// }
+
+// void Phonebook::add() {
+
+// }
