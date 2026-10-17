@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:57:38 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:33:53 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/17 17:26:57 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void user_prompt(Phonebook *phonerecord)
 	{
 		cin >> command;
 		// cout << command <<endl;
+		cin.ignore();  // to skip the /n char left in the previous read buffer
 		if (phonerecord->execute_cmd(command) == 1)
 			break;
 	}
@@ -32,7 +33,8 @@ string user_input(string field_name)
 	string input;
 	
 	cout << YELLOW << "Enter " << field_name << " :" << RESET;
-	cin >> input;
+	getline(cin, input);
+	// cin >> input;
 
 	return input;
 }

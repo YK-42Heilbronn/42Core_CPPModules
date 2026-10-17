@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:27:29 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:34:25 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/17 17:14:15 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,12 @@ namespace phonebook {
 		public:
 			std::string first_name, last_name, nick_name, darkest_secret;
 			int index;
-			long phone_number;
+			std::string phone_number;
 			Contact();
 			Contact(std::string, std::string, std::string, std::string, int, int);
 			// ~Contact();
 			void display_contact();
+			int is_field_empty();
 		private:
 			// void display_field_in_line(string);
 	};

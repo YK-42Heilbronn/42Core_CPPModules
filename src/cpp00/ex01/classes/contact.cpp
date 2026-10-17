@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:46 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:37:05 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/17 17:33:46 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ Contact::Contact()
 	Contact::last_name = "";
 	Contact::nick_name = "";
 	Contact::darkest_secret = "";
+	Contact::phone_number = "";
 	Contact::index = 0;
-	Contact::phone_number = 0;
 }
 
 Contact::Contact(string f_name, string l_name, string n_name, string d_secret, int ind, int ph_number)
@@ -43,18 +43,24 @@ Contact::Contact(string f_name, string l_name, string n_name, string d_secret, i
 void Contact::display_contact()
 {
 	cout << RED << "first name: " << RESET;
-	display_field(Contact::first_name, 1, GREEN);
-	cout <<endl;
+	cout << GREEN << Contact::first_name << RESET <<endl;
 	cout << RED << "last name: " << RESET;
-	display_field(Contact::last_name, 1, GREEN);
-	cout <<endl;
+	cout << GREEN << Contact::last_name << RESET <<endl;
 	cout << RED << "nick name: " << RESET;
-	display_field(Contact::nick_name, 1, GREEN);
-	cout <<endl;
+	cout << GREEN << Contact::nick_name << RESET <<endl;
 	cout << RED << "darkest secret: " << RESET;
-	display_field(Contact::darkest_secret, 1, GREEN);
-	cout <<endl;
+	cout << GREEN << Contact::darkest_secret << RESET <<endl;
 	cout << RED << "phone number: " << RESET;
-	display_field(intTostring(Contact::phone_number), 1, GREEN);
-	cout <<endl;
+	cout << GREEN << Contact::phone_number << RESET <<endl;
+}
+
+int Contact::is_field_empty()
+{
+	if (Contact::first_name.empty() ||
+		Contact::last_name.empty() ||
+		Contact::nick_name.empty() ||
+		Contact::darkest_secret.empty() ||
+		Contact::phone_number.empty())
+		return (1);
+	return (0);
 }

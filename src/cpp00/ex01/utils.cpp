@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:17:08 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:29:52 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/17 17:30:33 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,9 @@ void display_field(string f_value, int color, string COLOR) {
 	if (f_value.length() > 10)
 	{
 		if (color)
-			cout << COLOR << f_value.substr(0, 8) << "." << RESET;
+			cout << COLOR << f_value.substr(0, 9) << "." << RESET;
 		else
-			cout << f_value.substr(0, 8) << ".";
+			cout << f_value.substr(0, 9) << ".";
 	}
 	else
 	{

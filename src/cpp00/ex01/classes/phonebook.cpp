@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:42 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:41:34 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/17 17:17:57 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,9 +90,11 @@ void Phonebook::add_contact()
 	input = user_input("darkest_secret");
 	Phonebook::contacts[Phonebook::index].darkest_secret = input;
 	input = user_input("phone_number");
-	Phonebook::contacts[Phonebook::index].phone_number = atol(input.c_str());
+	Phonebook::contacts[Phonebook::index].phone_number = input; //atol(input.c_str());
 	Phonebook::contacts[Phonebook::index].index = index;
-	Phonebook::index++;	
+	// if any field is empty the contact is not saved
+	if (!Phonebook::contacts[Phonebook::index].is_field_empty())
+		Phonebook::index++;	
 }
 
 // void Phonebook::remove_contact()
@@ -116,6 +118,5 @@ int Phonebook::execute_cmd(string command)
 	}
 	cout << "program accepts following 3 commands: [ADD, SEARCH, EXIT]" <<endl;
 	return (0);
-
 }
 
