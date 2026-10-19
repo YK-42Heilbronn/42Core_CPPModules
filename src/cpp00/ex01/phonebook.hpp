@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:27:29 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 17:14:15 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/19 17:23:37 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PHONEBOOK_H
-#define PHONEBOOK_H
+#pragma once
+#ifndef __PHONEBOOK_H__
+#define __PHONEBOOK_H__
 
 #include <iostream>
 #include <cctype>
@@ -34,37 +35,37 @@ namespace phonebook {
 	class Contact {
 		public:
 			std::string first_name, last_name, nick_name, darkest_secret;
-			int index;
 			std::string phone_number;
-			Contact();
-			Contact(std::string, std::string, std::string, std::string, int, int);
-			// ~Contact();
+			int _index;
+			Contact()
+			: first_name(""), last_name(""), nick_name(""), darkest_secret(""), phone_number(""), _index(0) {};
+			Contact(std::string, std::string, std::string, std::string, int);
 			void display_contact();
 			int is_field_empty();
-		private:
-			// void display_field_in_line(string);
+			int validate_phone_number();
 	};
 
 	class Phonebook {
 		private:
-			int index;
-			int size;
+			int _count;
 			bool is_full;
-			// std::string commands[3];
-			Contact contacts[8];
+			static const int _MAX_CONTACTS = 8;
+
+			Contact contacts[_MAX_CONTACTS];
+			int getMaxCount();
 			void display_contact_in_format(Contact contact);
-			void display_column_names();
-			// void prompt_index_entry();
+			void display_column_names() const;
 			void search_contacts();
-			void add_contact();  // (Contact)
-			// void remove_contact();
-			// void display_contact(int);
-			// int get_last_saved_contact_index();
+			void add_contact();
+
 		public:
-			Phonebook(int);
+			Phonebook();
+
+			static int getMaxContacts();
+
 			void display_contacts();
 			int execute_cmd(std::string command);
-		
+
 		// ~Phonebook() {
 		// 	delete contacts;
 		// }
@@ -88,8 +89,6 @@ std::string user_input(std::string field_name);
 
 // utils.cpp
 void display_field(std::string f_value, int color, std::string COLOR);
-// void display_column_names();
-// void display_contact_in_format(phonebook::Contact contact);
 std::string intTostring(int value);
 
 #endif

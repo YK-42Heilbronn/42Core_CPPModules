@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   contact.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:46 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 17:33:46 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/19 17:33:07 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,20 @@
 using namespace phonebook;
 using namespace std;
 
-Contact::Contact()
+Contact::Contact(string f_name, string l_name, string n_name, string d_secret, int ph_number)
 {
-	Contact::first_name = "";
-	Contact::last_name = "";
-	Contact::nick_name = "";
-	Contact::darkest_secret = "";
-	Contact::phone_number = "";
-	Contact::index = 0;
-}
-
-Contact::Contact(string f_name, string l_name, string n_name, string d_secret, int ind, int ph_number)
-{
-	Contact::first_name = f_name;
-	Contact::last_name = l_name;
-	Contact::nick_name = n_name;
-	Contact::darkest_secret = d_secret;
-	Contact::index = ind;
-	Contact::phone_number = ph_number;
+	first_name = f_name;
+	last_name = l_name;
+	nick_name = n_name;
+	darkest_secret = d_secret;
+	phone_number = ph_number;
+	_index = 0;
 }
 
 // no dynamic memory to clean up
 // Contact::~Contact()
 // {
 // }
-
 
 void Contact::display_contact()
 {
@@ -64,3 +53,9 @@ int Contact::is_field_empty()
 		return (1);
 	return (0);
 }
+
+// int Contact::validate_phone_number()
+// {
+// 	if (phone_number[0] == '+') &&
+// 		(phone_number.substr(1, phone_number.length()).find_first_not_of("0123456789+-") == std::string::npos)
+// }

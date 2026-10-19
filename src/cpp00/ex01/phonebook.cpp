@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:23 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 00:21:50 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/19 17:04:28 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,6 @@ Details:
 	class:
 		-
 */
-
-// #include <iostream>
-// #include <cctype>
-// #include <string.h>
 #include "phonebook.hpp"
 using namespace std;
 using namespace phonebook;
@@ -39,10 +35,8 @@ int exit_program()
 
 int main(int argc, char *argv[])
 {
-	// int i = 1;
-	// char command[100];
 	(void)argv;
-	Phonebook phonerecord(8);
+	Phonebook phonerecord;
 
 	if (argc == 1)
 	{

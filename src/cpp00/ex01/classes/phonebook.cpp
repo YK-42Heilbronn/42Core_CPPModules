@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   phonebook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:42 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/17 17:17:57 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/19 17:19:23 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,14 @@
 using namespace phonebook;
 using namespace std;
 
-Phonebook::Phonebook(int new_size)
+Phonebook::Phonebook()
 {
-	size = new_size;
-	// commands = {"ADD", "SEARCH", "EXIT"};
-	index = 0;
+	_count = 0;
 	is_full = false;
 }
 
-void Phonebook::display_column_names(){
+void Phonebook::display_column_names() const
+{
 	cout << MAGENTA << BOLD << "|" << RESET;
 	display_field("index", 1, MAGENTA);
 	cout << MAGENTA << BOLD << "|" << RESET;
@@ -34,9 +33,10 @@ void Phonebook::display_column_names(){
 	cout << MAGENTA << BOLD << "|" << RESET <<endl;
 }
 
-void Phonebook::display_contact_in_format(Contact contact) {
+void Phonebook::display_contact_in_format(Contact contact)
+{
 	cout << CYAN << "|" << RESET;
-	display_field(intTostring(contact.index), 1, CYAN);
+	display_field(intTostring(contact._index), 1, CYAN);
 	cout << CYAN << "|" << RESET;
 	display_field(contact.first_name, 1, CYAN);
 	cout << CYAN << "|" << RESET;
@@ -46,61 +46,77 @@ void Phonebook::display_contact_in_format(Contact contact) {
 	cout << CYAN << "|" << RESET <<endl;
 }
 
-void Phonebook::display_contacts() {
-	int i;
-	int max;
-
-	i = 0;
-	if (Phonebook::is_full)
-		max = Phonebook::size;
+int Phonebook::getMaxCount()
+{
+	if (is_full)
+		return (getMaxContacts());
 	else
-		max = Phonebook::index;
-	Phonebook::display_column_names();
-	while (i < max)
-	{
-		display_contact_in_format(Phonebook::contacts[i++]);
-	}
+		return (_count);
 }
 
 void Phonebook::search_contacts()
 {
 	string input;
-	Phonebook::display_contacts();
+	int index;
+
+	display_contacts();
 	input = user_input("contact_index");
-	Phonebook::contacts[atoi(input.c_str())].display_contact();
+	index = atoi(input.c_str());
+	if (index < getMaxCount())
+		contacts[index].display_contact();
+	else
+		cout << "index out of range" <<endl;
 }
 
 // if condition make sure always the oldest record is replaced with newest one
 void Phonebook::add_contact()
 {
 	string input;
-	
-	if (Phonebook::index == Phonebook::size)
+
+	if (_count == getMaxContacts())
 	{
-		Phonebook::index = 0;
+		_count = 0;
 		is_full = true;
 	}
 
 	input = user_input("first_name");
-	Phonebook::contacts[Phonebook::index].first_name = input;
+	Phonebook::contacts[Phonebook::_count].first_name = input;
 	input = user_input("last_name");
-	Phonebook::contacts[Phonebook::index].last_name = input;
+	Phonebook::contacts[Phonebook::_count].last_name = input;
 	input = user_input("nick_name");
-	Phonebook::contacts[Phonebook::index].nick_name = input;
+	Phonebook::contacts[Phonebook::_count].nick_name = input;
 	input = user_input("darkest_secret");
-	Phonebook::contacts[Phonebook::index].darkest_secret = input;
+	Phonebook::contacts[Phonebook::_count].darkest_secret = input;
 	input = user_input("phone_number");
-	Phonebook::contacts[Phonebook::index].phone_number = input; //atol(input.c_str());
-	Phonebook::contacts[Phonebook::index].index = index;
+	Phonebook::contacts[Phonebook::_count].phone_number = input; //atol(input.c_str());
+	Phonebook::contacts[Phonebook::_count]._index = _count;
 	// if any field is empty the contact is not saved
-	if (!Phonebook::contacts[Phonebook::index].is_field_empty())
-		Phonebook::index++;	
+	if (!Phonebook::contacts[Phonebook::_count].is_field_empty())
+		Phonebook::_count++;
 }
 
 // void Phonebook::remove_contact()
 // {
 // 	Phonebook::index--;
 // }
+
+int Phonebook::getMaxContacts()
+{
+	return (_MAX_CONTACTS);
+}
+
+void Phonebook::display_contacts() {
+	int i;
+	int max;
+
+	i = 0;
+	max = getMaxCount();
+	Phonebook::display_column_names();
+	while (i < max)
+	{
+		display_contact_in_format(Phonebook::contacts[i++]);
+	}
+}
 
 int Phonebook::execute_cmd(string command)
 {
