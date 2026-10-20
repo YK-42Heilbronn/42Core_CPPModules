@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:43:09 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 21:45:57 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/20 22:28:03 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,11 @@ namespace weapon
             std::string type;
 
         public:
+            Weapon();
+            Weapon(std::string _type) : type(_type) {};
             std::string getType() const;
             void setType(std::string new_type);
-    }
+    };
 }
 
 #endif

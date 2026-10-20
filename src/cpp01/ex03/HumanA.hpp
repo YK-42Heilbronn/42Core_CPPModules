@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:51:13 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 21:56:16 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/20 22:47:56 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ namespace human_a
     class HumanA
     {
         private:
-            string name;
-            Weapon weapon;
-            HumanA(std::string _name, Weapon _weapon);
+            std::string name;
+            weapon::Weapon& weapon;
             
         public:
+            HumanA(std::string _name, weapon::Weapon& _weapon) : name(_name), weapon(_weapon) {};
             void attack();
-    }
+    };
 }
 
 #endif

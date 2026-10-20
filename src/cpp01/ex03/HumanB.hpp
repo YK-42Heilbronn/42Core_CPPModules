@@ -6,7 +6,7 @@
 /*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:58:32 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 22:02:24 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/20 22:49:31 by yaminikonka      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@ namespace human_b
     class HumanB
     {
         private:
-            string name;
-            Weapon weapon;
-            HumanB(std::string _name);
+            std::string name;
+            weapon::Weapon* weapon;
             
         public:
+            HumanB(std::string _name) : name(_name);
             void attack();
-            void setWeapon(Weapon new_weapon);
-    }
+            void setWeapon(weapon::Weapon& _weapon);
+    };
 }
 
 #endif
