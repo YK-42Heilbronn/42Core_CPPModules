@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:27:29 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 17:23:37 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 14:50:55 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ namespace phonebook {
 			int _index;
 			Contact()
 			: first_name(""), last_name(""), nick_name(""), darkest_secret(""), phone_number(""), _index(0) {};
-			Contact(std::string, std::string, std::string, std::string, int);
+			Contact(std::string, std::string, std::string, std::string, std::string);
 			void display_contact();
-			int is_field_empty();
-			int validate_phone_number();
+			int is_atleast_one_field_empty();
+			int is_valid_phone_number();
 	};
 
 	class Phonebook {
@@ -52,7 +52,7 @@ namespace phonebook {
 			static const int _MAX_CONTACTS = 8;
 
 			Contact contacts[_MAX_CONTACTS];
-			int getMaxCount();
+			// int getMaxCount();
 			void display_contact_in_format(Contact contact);
 			void display_column_names() const;
 			void search_contacts();
@@ -65,10 +65,8 @@ namespace phonebook {
 
 			void display_contacts();
 			int execute_cmd(std::string command);
-
-		// ~Phonebook() {
-		// 	delete contacts;
-		// }
+			void add_contact(Contact& _contact);
+			int getMaxCount();
 	};
 
 }

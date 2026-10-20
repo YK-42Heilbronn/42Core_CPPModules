@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:46 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 17:33:07 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 14:19:25 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 using namespace phonebook;
 using namespace std;
 
-Contact::Contact(string f_name, string l_name, string n_name, string d_secret, int ph_number)
+Contact::Contact(string f_name, string l_name, string n_name, string d_secret, string ph_number)
 {
 	first_name = f_name;
 	last_name = l_name;
@@ -24,38 +24,45 @@ Contact::Contact(string f_name, string l_name, string n_name, string d_secret, i
 	_index = 0;
 }
 
-// no dynamic memory to clean up
-// Contact::~Contact()
-// {
-// }
-
 void Contact::display_contact()
 {
 	cout << RED << "first name: " << RESET;
-	cout << GREEN << Contact::first_name << RESET <<endl;
+	cout << GREEN << first_name << RESET <<endl;
 	cout << RED << "last name: " << RESET;
-	cout << GREEN << Contact::last_name << RESET <<endl;
+	cout << GREEN << last_name << RESET <<endl;
 	cout << RED << "nick name: " << RESET;
-	cout << GREEN << Contact::nick_name << RESET <<endl;
+	cout << GREEN << nick_name << RESET <<endl;
 	cout << RED << "darkest secret: " << RESET;
-	cout << GREEN << Contact::darkest_secret << RESET <<endl;
+	cout << GREEN << darkest_secret << RESET <<endl;
 	cout << RED << "phone number: " << RESET;
-	cout << GREEN << Contact::phone_number << RESET <<endl;
+	cout << GREEN << phone_number << RESET <<endl;
 }
 
-int Contact::is_field_empty()
+int Contact::is_atleast_one_field_empty()
 {
-	if (Contact::first_name.empty() ||
-		Contact::last_name.empty() ||
-		Contact::nick_name.empty() ||
-		Contact::darkest_secret.empty() ||
-		Contact::phone_number.empty())
+	if (first_name.empty() ||
+		last_name.empty() ||
+		nick_name.empty() ||
+		darkest_secret.empty() ||
+		phone_number.empty())
 		return (1);
 	return (0);
 }
 
-// int Contact::validate_phone_number()
-// {
-// 	if (phone_number[0] == '+') &&
-// 		(phone_number.substr(1, phone_number.length()).find_first_not_of("0123456789+-") == std::string::npos)
-// }
+int Contact::is_valid_phone_number()
+{
+	string allowed = "0123456789";
+
+	if  (!phone_number.empty())
+	{
+		if (phone_number[0] == '+' || isdigit(phone_number[0]))
+		{
+			if (phone_number.length() > 1)
+			{
+				if ((phone_number.find_first_not_of("0123456789", 1) == std::string::npos))
+					return (1);
+			}
+		}
+	}
+	return (0);
+}

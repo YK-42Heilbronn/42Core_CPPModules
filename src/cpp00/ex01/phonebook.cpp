@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:23 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 17:04:28 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 13:24:05 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,15 @@ Resources:
 	header_files:
 		- https://learn.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170
 	implementation:
+		- https://cplusplus.com/reference/string/string/find_first_not_of/
 		-
 
 Details:
 	class:
 		-
+	tests:
+		- memory leaks
+		- unit tests
 */
 #include "phonebook.hpp"
 using namespace std;

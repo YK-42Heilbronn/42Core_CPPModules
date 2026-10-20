@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:42 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 17:19:23 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 14:49:27 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ int Phonebook::getMaxCount()
 		return (_count);
 }
 
+/* If the index is out of range or wrong, define a relevant behavior */
 void Phonebook::search_contacts()
 {
 	string input;
@@ -68,7 +69,7 @@ void Phonebook::search_contacts()
 		cout << "index out of range" <<endl;
 }
 
-// if condition make sure always the oldest record is replaced with newest one
+/* if condition make sure always the oldest record is replaced with newest one */
 void Phonebook::add_contact()
 {
 	string input;
@@ -78,27 +79,30 @@ void Phonebook::add_contact()
 		_count = 0;
 		is_full = true;
 	}
-
 	input = user_input("first_name");
-	Phonebook::contacts[Phonebook::_count].first_name = input;
+	contacts[_count].first_name = input;
 	input = user_input("last_name");
-	Phonebook::contacts[Phonebook::_count].last_name = input;
+	contacts[_count].last_name = input;
 	input = user_input("nick_name");
-	Phonebook::contacts[Phonebook::_count].nick_name = input;
+	contacts[_count].nick_name = input;
 	input = user_input("darkest_secret");
-	Phonebook::contacts[Phonebook::_count].darkest_secret = input;
+	contacts[_count].darkest_secret = input;
 	input = user_input("phone_number");
-	Phonebook::contacts[Phonebook::_count].phone_number = input; //atol(input.c_str());
-	Phonebook::contacts[Phonebook::_count]._index = _count;
-	// if any field is empty the contact is not saved
-	if (!Phonebook::contacts[Phonebook::_count].is_field_empty())
-		Phonebook::_count++;
+	contacts[_count].phone_number = input;
+	if (!contacts[_count].is_valid_phone_number())
+		contacts[_count].phone_number = "";
+	contacts[_count]._index = _count;
+	if (!contacts[_count].is_atleast_one_field_empty())
+		_count++;
 }
 
-// void Phonebook::remove_contact()
-// {
-// 	Phonebook::index--;
-// }
+void Phonebook::add_contact(Contact& _contact)
+{
+	if (!is_full)
+		contacts[_count++] = _contact;
+	if (_count == getMaxContacts()-1)
+		is_full = true;
+}
 
 int Phonebook::getMaxContacts()
 {
@@ -111,10 +115,10 @@ void Phonebook::display_contacts() {
 
 	i = 0;
 	max = getMaxCount();
-	Phonebook::display_column_names();
+	display_column_names();
 	while (i < max)
 	{
-		display_contact_in_format(Phonebook::contacts[i++]);
+		display_contact_in_format(contacts[i++]);
 	}
 }
 
@@ -124,12 +128,12 @@ int Phonebook::execute_cmd(string command)
 		return (1);
 	else if (command == "SEARCH")
 	{
-		Phonebook::search_contacts();
+		search_contacts();
 		return (0);
 	}
 	else if (command == "ADD")
 	{
-		Phonebook::add_contact();
+		add_contact();
 		return (0);
 	}
 	cout << "program accepts following 3 commands: [ADD, SEARCH, EXIT]" <<endl;
