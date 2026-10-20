@@ -42,7 +42,10 @@ $(NAME): $(OBJS) $(CLASSES_OBJS)
 	@$(CPP) $(OBJS) $(CLASSES_OBJS) -o $(NAME)
 
 %.o: %.cpp
-	@$(CPP) $(CPPFLAGS) -c $< -o $@
+	@$(CPP) -g $(CPPFLAGS) -c $< -o $@
+
+mem-checks:
+	valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
 
 clean:
 	@rm -f $(OBJS) $(CLASSES_OBJS)

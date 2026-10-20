@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:08:57 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/20 15:03:35 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 16:29:48 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@ int total_tests = 0;
 int tests_passed = 0;
 int tests_failed = 0;
 
-void tests_check(bool condition, int compare_v)
+void tests_check(int value, int compare_v)
 {
 	total_tests++;
-	if (condition == compare_v)
+	if (value == compare_v)
 		tests_passed++;
 	else
 		tests_failed++;
@@ -69,3 +69,4 @@ int main()
 	else
 		cout << RED << "Tests NOK: " << tests_failed << RESET <<endl;
 }
+

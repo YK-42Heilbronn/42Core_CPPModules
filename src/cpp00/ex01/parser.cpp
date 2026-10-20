@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:57:38 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 12:35:00 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 16:26:12 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void user_prompt(Phonebook *phonerecord)
 	}
 }
 
+// string user_input(string& field_name)
 string user_input(string field_name)
 {
 	string input;

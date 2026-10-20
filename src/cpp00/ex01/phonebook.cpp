@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:23 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/20 13:24:05 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/20 16:26:25 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ Details:
 		-
 	tests:
 		- memory leaks
-		- unit tests
+		- unit tests   x
 */
 #include "phonebook.hpp"
 using namespace std;
