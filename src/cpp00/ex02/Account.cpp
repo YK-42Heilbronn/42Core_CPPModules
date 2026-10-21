@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Account.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 17:47:49 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:02:03 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/21 13:07:06 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,14 @@ Account::Account(int initial_deposit)
     _amount = initial_deposit;
     _nbDeposits = 0;
     _nbWithdrawals = 0;
-    
-    // 2. Set account index 
+
+    // 2. Set account index
     _accountIndex = getNbAccounts();
-    
+
     // 3. Update global tracking variables
     _nbAccounts++;
     _totalAmount += initial_deposit;
-    
+
     // 4. Output the creation log
     _displayTimestamp();
     cout << "index:" << _accountIndex;
@@ -46,7 +46,7 @@ Account::Account(void)
     _nbDeposits = 0;
     _nbWithdrawals = 0;
     _accountIndex = 0;
-    
+
     _displayTimestamp();
     cout << "index:" << _accountIndex;
     cout << ";amount:" << _amount;
@@ -61,7 +61,7 @@ Account::~Account(void)
     cout << ";closed" <<endl;
 }
 
-/* 
+/*
 Static:
     - a static function can only access another static method or attribute
     - a regular non-static function or variable can not be accessed in a static function
@@ -73,9 +73,9 @@ void Account::_displayTimestamp(void)
     time_t now = time(0);
 
     struct tm* timeInfo = localtime(&now);
-    
+
     strftime(buffer, sizeof(buffer), "%Y%m%d_%H%M%S", timeInfo);
-    
+
     cout << "[" << buffer << "] ";
 }
 
@@ -135,14 +135,14 @@ bool	Account::makeWithdrawal( int withdrawal )
     }
     cout << ";withdrawal:refused" <<endl;
     return false;
-    
 }
 
-/* 
+/*
 Constant:
     - a const method can not modify the class attributes
     - a const method can invoke another const method only
-    - a static variable can be modified inside a const method, while it is a global variable(class level)
+    - a static variable can be modified inside a const method,
+    while it is a global variable(class level)
 */
 int		Account::checkAmount( void ) const
 {
