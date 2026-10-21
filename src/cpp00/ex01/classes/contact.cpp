@@ -6,23 +6,13 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:46 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/20 14:19:25 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/21 12:31:17 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../phonebook.hpp"
 using namespace phonebook;
 using namespace std;
-
-Contact::Contact(string f_name, string l_name, string n_name, string d_secret, string ph_number)
-{
-	first_name = f_name;
-	last_name = l_name;
-	nick_name = n_name;
-	darkest_secret = d_secret;
-	phone_number = ph_number;
-	_index = 0;
-}
 
 void Contact::display_contact()
 {

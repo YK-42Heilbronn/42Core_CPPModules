@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 17:26:42 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/20 16:45:27 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/21 12:23:51 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,6 @@ void Phonebook::add_contact(Contact& _contact)
 		_count = 0;
 		is_full = true;
 	}
-	// if (!is_full)
 	_contact._index = _count;
 	contacts[_count] = _contact;
 	_count++;

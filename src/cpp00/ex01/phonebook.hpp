@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:27:29 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/20 16:06:24 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/21 12:33:00 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #define __PHONEBOOK_H__
 
 #include <iostream>
+#include <iomanip>
 #include <cctype>
 #include <string>
 #include <sstream>
@@ -31,28 +32,33 @@ You’re free to design the classes as you like but keep in mind that
 anything that will always be used inside a class is **private**, and that anything that can be
 used outside a class is **public**.
 */
-namespace phonebook {
-	class Contact {
+namespace phonebook
+{
+	class Contact
+	{
 		public:
 			std::string first_name, last_name, nick_name, darkest_secret;
 			std::string phone_number;
 			int _index;
 			Contact()
-			: first_name(""), last_name(""), nick_name(""), darkest_secret(""), phone_number(""), _index(0) {};
-			Contact(std::string, std::string, std::string, std::string, std::string);
+			: first_name(""), last_name(""), nick_name(""),
+			darkest_secret(""), phone_number(""), _index(0)
+			{
+			};
 			void display_contact();
 			int is_atleast_one_field_empty();
 			int is_valid_phone_number();
 	};
 
-	class Phonebook {
+	class Phonebook
+	{
 		private:
 			int _count;
 			bool is_full;
 			static const int _MAX_CONTACTS = 8;
 
 			Contact contacts[_MAX_CONTACTS];
-			// int getMaxCount();
+			int getMaxCount();
 			void display_contact_in_format(Contact contact);
 			void display_column_names() const;
 			void search_contacts();
@@ -66,9 +72,7 @@ namespace phonebook {
 			void display_contacts();
 			int execute_cmd(std::string command);
 			void add_contact(Contact& _contact);
-			int getMaxCount();
 	};
-
 }
 
 // Define ANSI Escape Codes for text styling

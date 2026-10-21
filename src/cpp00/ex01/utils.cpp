@@ -6,7 +6,7 @@
 /*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:17:08 by ykonka            #+#    #+#             */
-/*   Updated: 2026/10/19 12:33:31 by ykonka           ###   ########.fr       */
+/*   Updated: 2026/10/21 12:23:40 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,34 +23,31 @@ string intTostring(int value)
 }
 
 /*
-10char long
-if <10
-	print whole string
-else
-	print truncated string with dot at the end
+- 10char long
+	if <10
+		print whole string
+	else
+		print truncated string with dot at the end
+- The text must be right-aligned.
 */
-void display_field(string f_value, int color, string COLOR) {
+void display_field(string f_value, int color, string COLOR)
+{
+	cout << right << setfill(' ');
 	if (f_value.length() > 10)
 	{
+		f_value[9] = '.';
 		if (color)
-			cout << COLOR << f_value.substr(0, 9) << "." << RESET;
+			cout << COLOR << setw(10) << f_value.substr(0, 10) << RESET;
 		else
-			cout << f_value.substr(0, 9) << ".";
+			cout << setw(10) << f_value.substr(0, 10);
 	}
 	else
 	{
-		while (f_value.length() < 10)
-		{
-			f_value.append(" ");
-		}
 		if (color)
-			cout << COLOR << f_value << RESET;
+			cout << COLOR << setw(10) << f_value << RESET;
 		else
-			cout << f_value;
+			cout << setw(10) << f_value;
 	}
 }
-
-
-
 
 
