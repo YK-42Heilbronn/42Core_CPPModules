@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 22:25:06 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/21 01:12:50 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:28:43 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,6 @@ int main(int argc, char *argv[])
     }
     else
     {
-        cout << "accepts only one argument as debug LEVEL: [debug, info, warning, error]" <<endl;
+        cout << "accepts only one argument as debug LEVEL: DEBUG, INFO, WARNING, ERROR" <<endl;
     }
 }

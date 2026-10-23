@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:34:58 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:36:38 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 11:36:39 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,12 @@ int main()
     Zombie *ptr;
 
     // Heap allocation
+    cout << "--- Heap Allocation ---" <<endl;
     ptr = newZombie("flesh");
     ptr->announce();
+    delete ptr;
 
     // Stack allocation
+    cout << "--- Stack Allocation ---" <<endl;
     randomChump("blood");
-    
 }

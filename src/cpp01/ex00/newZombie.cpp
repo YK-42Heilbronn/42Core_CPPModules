@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   newZombie.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:26:16 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:28:04 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 11:30:39 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ using namespace zombie;
 Zombie* newZombie(string name)
 {
     Zombie *zombie;
-    
+
     zombie = new Zombie(name);
-    if (!zomibe)
+    if (!zombie)
     {
         return NULL;
     }

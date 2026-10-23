@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   Harl.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 22:17:24 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/21 00:46:12 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:23:28 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #pragma once
-#ifndef __HARL_H__
-#define __HARL_H__
+#ifndef HARL_H
+#define HARL_H
 
 #include <iostream>
 #include <string>
@@ -27,7 +27,7 @@ namespace harl
             void info(void);
             void warning(void);
             void error(void);
-            
+
         public:
             typedef void (Harl::*DebugLevelFuncPtr)(void);
             void complain(std::string level);

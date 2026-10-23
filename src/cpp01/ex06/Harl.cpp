@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Harl.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 22:17:29 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/21 01:11:29 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:28:00 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void Harl::complain(string level)
         &Harl::error
     };
     string levels[] = {
-        "debug", "info", "warning", "error"
+        "DEBUG", "INFO", "WARNING", "ERROR"
     };
     int arr_len = sizeof(levels)/sizeof(levels[0]);
     int i = 0;

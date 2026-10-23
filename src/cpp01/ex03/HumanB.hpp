@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   HumanB.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:58:32 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/20 22:49:31 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:31:59 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
-#ifndef __HUMANB_H__
-#define __HUMANB_H__
+#ifndef HUMANB_H
+#define HUMANB_H
 
 #include <iostream>
 #include <string>
@@ -25,9 +25,9 @@ namespace human_b
         private:
             std::string name;
             weapon::Weapon* weapon;
-            
+
         public:
-            HumanB(std::string _name) : name(_name);
+            HumanB(std::string _name) : name(_name) {};
             void attack();
             void setWeapon(weapon::Weapon& _weapon);
     };

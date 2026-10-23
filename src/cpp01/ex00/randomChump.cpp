@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   randomChump.cpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:28:26 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:29:09 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 11:21:20 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,6 @@ using namespace zombie;
 
 void randomChump(string name)
 {
-    Zombie zombie(name);
-    zombie.announce();
+    Zombie o_zombie(name);
+    o_zombie.announce();
 }

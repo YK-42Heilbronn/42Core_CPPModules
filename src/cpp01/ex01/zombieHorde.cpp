@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   zombieHorde.cpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:39:18 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:47:43 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 12:06:34 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,16 @@
 using namespace std;
 using namespace zombie;
 
+// in while loop the name is initialized
 Zombie *zombieHorde(int N, string name)
 {
-    Zombie **z_ptr_arr = new Zombie*[N];
-    int i = 0;
+    Zombie *zombie_arr = new Zombie[N];
+    int ind = 0;
 
-    while (i < N)
+    while (ind < N)
     {
-        z_ptr_arr[i] = new Zombie(name);
-        i++;
+        zombie_arr[ind].setName(name);
+        ind++;
     }
-    return (z_ptr_arr);
+    return (zombie_arr);
 }

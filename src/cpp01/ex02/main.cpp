@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:51:37 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 21:42:19 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 12:14:12 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,18 +38,18 @@ int main()
 {
     string var = "HI THIS IS BRAIN";
     string* stringPTR;
-    string& stringREF;  
-    
+    string& stringREF = var;
+
     stringPTR = &var;
-    stringREF = var;
-    
+    // stringREF = var;
+
     // Memory address of the string variable
     cout << &var <<endl;
     // Memory address held by stringPTR
     cout << stringPTR <<endl;
     // Memory address held by stringREF
     cout << &stringREF <<endl;
-    
+
     // value of the string variable
     cout << var <<endl;
     // value pointed to by stringPTR

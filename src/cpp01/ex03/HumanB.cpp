@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   HumanB.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:58:34 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/20 22:39:56 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:15:20 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,6 @@
 using namespace std;
 using namespace human_b;
 using namespace weapon;
-
-HumanB::HumanB(string _name)
-{
-    name = _name;
-}
 
 void HumanB::setWeapon(Weapon& _weapon)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 20:11:03 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/20 23:03:34 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:12:48 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ using namespace human_a;
 using namespace human_b;
 using namespace weapon;
 
-/* 
+/*
 a pointer to Weapon:
     - this case is used in **HumanB** implementation
     - while it does not need to have weapon always
     - having weapon as pointer can hold a weapon object address or set to null
     - can be set later
-    
+
 a reference to Weapon:
     - this case is used in **HumanA** implementation
     - while it does have a weapon always
@@ -35,7 +35,6 @@ a reference to Weapon:
         + which means string literals or direct value arguments are not allowed in the case of reference parameter prototypes
         + using constructor initialization list the reference argument is passed and set during human_a object creation.
         + which is what asked in the subject to decide which case is suitable for pointer or reference declaration
-   
 
 */
 int main()

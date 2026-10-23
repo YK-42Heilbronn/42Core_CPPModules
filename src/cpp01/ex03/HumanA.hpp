@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   HumanA.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 21:51:13 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/20 22:47:56 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 13:31:46 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #pragma once
-#ifndef __HUMANA_H__
-#define __HUMANA_H__
+#ifndef HUMANA_H
+#define HUMANA_H
 
 #include <iostream>
 #include <string>
@@ -26,7 +26,7 @@ namespace human_a
         private:
             std::string name;
             weapon::Weapon& weapon;
-            
+
         public:
             HumanA(std::string _name, weapon::Weapon& _weapon) : name(_name), weapon(_weapon) {};
             void attack();

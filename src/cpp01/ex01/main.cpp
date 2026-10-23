@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaminikonka <yaminikonka@student.42.fr>    +#+  +:+       +#+        */
+/*   By: ykonka <ykonka@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 20:48:48 by yaminikonka       #+#    #+#             */
-/*   Updated: 2026/10/18 20:50:39 by yaminikonka      ###   ########.fr       */
+/*   Updated: 2026/10/23 12:07:27 by ykonka           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,13 @@ int main()
 {
     int N = 10;
 
-    Zombie **ptr;
+    Zombie *ptr;
 
     ptr = zombieHorde(N, "zombieHorde");
     int i = 0;
     while (i < N)
     {
-        cout << ptr[i].announce() <<endl;
-        delete ptr[i];
+        ptr[i].announce();
         i++;
     }
     delete[] ptr;
