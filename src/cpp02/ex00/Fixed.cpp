@@ -7,14 +7,14 @@
 
 Fixed::Fixed(const Fixed& ref)
 {
-    setRawBits(ref.getRawBits());
     std::cout << "Copy constructor called" <<std::endl;
+    setRawBits(ref.getRawBits());
 }
 
 Fixed& Fixed::operator= (const Fixed& ref)
 {
-    setRawBits(ref.getRawBits());
     std::cout << "Copy assignment operator called" <<std::endl;
+    setRawBits(ref.getRawBits());
     return *this;
 }
 
