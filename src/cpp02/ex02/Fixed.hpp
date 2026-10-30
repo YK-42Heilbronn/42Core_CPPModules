@@ -38,10 +38,10 @@ class Fixed
         bool operator!=(const Fixed& rhs_operand) const;
 
         // arithmetic operators (rhs are read-only)
-        Fixed& operator+(const Fixed& rhs_operand);
-        Fixed& operator-(const Fixed& rhs_operand);
-        Fixed& operator*(const Fixed& rhs_operand);
-        Fixed& operator/(const Fixed& rhs_operand);
+        Fixed operator+(const Fixed& rhs_operand);
+        Fixed operator-(const Fixed& rhs_operand);
+        Fixed operator*(const Fixed& rhs_operand);
+        Fixed operator/(const Fixed& rhs_operand);
 
         // compound operators
         // pre-increment/decrement

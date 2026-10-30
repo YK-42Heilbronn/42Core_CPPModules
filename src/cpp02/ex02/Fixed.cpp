@@ -94,28 +94,34 @@ bool Fixed::operator!=(const Fixed& rhs_operand) const
 }
 
 // arithmetic operators
-Fixed& Fixed::operator+(const Fixed& rhs_operand)
+Fixed Fixed::operator+(const Fixed& rhs_operand)
 {
-    setRawBits(getRawBits() + rhs_operand.getRawBits());
-    return (*this);
+    Fixed new_obj;
+    new_obj.setRawBits(getRawBits() + rhs_operand.getRawBits());
+    return (new_obj);
 }
 
-Fixed& Fixed::operator-(const Fixed& rhs_operand)
+Fixed Fixed::operator-(const Fixed& rhs_operand)
 {
-    setRawBits(getRawBits() - rhs_operand.getRawBits());
-    return (*this);
+    Fixed new_obj;
+    new_obj.setRawBits(getRawBits() - rhs_operand.getRawBits());
+    return (new_obj);
 }
 
-Fixed& Fixed::operator*(const Fixed& rhs_operand)
+Fixed Fixed::operator*(const Fixed& rhs_operand)
 {
-    setRawBits(getRawBits() * rhs_operand.getRawBits());
-    return (*this);
+    Fixed new_obj;
+    std::cout << "new::value:: " << new_obj.getRawBits() <<std::endl;
+    new_obj.setRawBits(getRawBits() * rhs_operand.getRawBits());
+    std::cout << "new:: " << new_obj.getRawBits() <<std::endl;
+    return (new_obj);
 }
 
-Fixed& Fixed::operator/(const Fixed& rhs_operand)
+Fixed Fixed::operator/(const Fixed& rhs_operand)
 {
-    setRawBits(getRawBits() / rhs_operand.getRawBits());
-    return (*this);
+    Fixed new_obj;
+    new_obj.setRawBits(getRawBits() / rhs_operand.getRawBits());
+    return (new_obj);
 }
 
 // compound operators

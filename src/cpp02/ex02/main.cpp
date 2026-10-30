@@ -43,25 +43,27 @@ const key word
 
 int main( void )
 {
-    // Fixed a;
-    // Fixed const b( Fixed( 5.05f ) * Fixed( 2 ) );
-    // std::cout << a << std::endl;
-    // std::cout << ++a << std::endl;
-    // std::cout << a << std::endl;
-    // std::cout << a++ << std::endl;
-    // std::cout << a << std::endl;
-    // std::cout << b << std::endl;
-    // std::cout << Fixed::max( a, b ) << std::endl;
-    Fixed a(2);
-    Fixed b(5.05f);
-    int i1 = 2;
-    int i2 = 5;
+    Fixed a;
+    Fixed const b( Fixed( 5.05f ) * Fixed( 2 ) );
+    std::cout << a << std::endl;
+    std::cout << ++a << std::endl;
+    std::cout << a << std::endl;
+    std::cout << a++ << std::endl;
+    std::cout << a << std::endl;
+    std::cout << b << std::endl;
+    std::cout << Fixed::max( a, b ) << std::endl;
 
-    std::cout << a+b <<std::endl;
-    std::cout << a++ <<std::endl;
-    // std::cout << b++ <<std::endl;
-    std::cout << i1+i2 <<std::endl;
-    std::cout << i1 <<std::endl;
-    std::cout << i2 <<std::endl;
+
+    // Fixed a(2);
+    // Fixed b(5.05f);
+    // int i1 = 2;
+    // int i2 = 5;
+
+    // std::cout << a+b <<std::endl;
+    // std::cout << a++ <<std::endl;
+    // // std::cout << b++ <<std::endl;
+    // std::cout << i1+i2 <<std::endl;
+    // std::cout << i1 <<std::endl;
+    // std::cout << i2 <<std::endl;
     return 0;
 }
