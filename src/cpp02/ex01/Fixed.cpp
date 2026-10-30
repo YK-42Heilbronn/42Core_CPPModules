@@ -1,21 +1,16 @@
 #include "Fixed.hpp"
 
-// Fixed::Fixed()
-// {
-//     std::cout << "Default constructor called" <<std::endl;
-// }
-
 Fixed::Fixed(const Fixed& ref)
 {
     std::cout << "Copy constructor called" <<std::endl;
-    setRawBits(ref.getRawBits());
+    *this = ref;
 }
 
 Fixed& Fixed::operator= (const Fixed& ref)
 {
     std::cout << "Copy assignment operator called" <<std::endl;
     setRawBits(ref.getRawBits());
-    return *this;
+    return (*this);
 }
 
 Fixed::Fixed(const int _value)
@@ -37,7 +32,7 @@ Fixed::~Fixed()
 
 float Fixed::toFloat(void) const
 {
-    float result = (float)value / (float)(1 << frc_bits);
+    float result = (float)value / (1 << frc_bits);
     return (result);
 }
 
@@ -49,7 +44,6 @@ int Fixed::toInt(void) const
 
 int Fixed::getRawBits(void) const
 {
-    std::cout << "getRawBits member function called" <<std::endl;
     return (value);
 }
 

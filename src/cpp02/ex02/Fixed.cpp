@@ -1,37 +1,42 @@
 #include "Fixed.hpp"
 
-const Fixed Fixed::episilon = Fixed(0.00390625f);
+const Fixed Fixed::epsilon = Fixed(0.00390625f);
 
 Fixed::Fixed(const Fixed& ref)
 {
-    setRawBits(ref.getRawBits());
+    *this = ref;
 }
-
 Fixed& Fixed::operator= (const Fixed& ref)
 {
     setRawBits(ref.getRawBits());
     return (*this);
 }
-
 Fixed::Fixed(const int _value)
 {
-    setRawBits(_value * (1 << frc_bits));
+    setRawBits(Intto(_value));
 }
-
 Fixed::Fixed(const float _value)
 {
-    setRawBits(roundf(_value * (1 << frc_bits)));
+    setRawBits(Floatto(_value));
 }
 
+// void();  - use it for testing purpose
 Fixed::~Fixed()
 {
-    // std::cout << "Destructor called" <<std::endl;
-    void();
+    std::cout << "Destructor called" <<std::endl;
 }
 
+int Fixed::Floatto(const float _value)
+{
+    return (roundf(_value * (1 << frc_bits)));
+}
+int Fixed::Intto(const int _value)
+{
+    return (_value * (1 << frc_bits));
+}
 float Fixed::toFloat(void) const
 {
-    float result = (float)value / (float)(1 << frc_bits);
+    float result = (float)value / (1 << frc_bits);
     return (result);
 }
 
@@ -50,11 +55,6 @@ void Fixed::setRawBits(int const raw)
 {
     value = raw;
 }
-
-// void Fixed::setRawBits(int raw)
-// {
-//     value = raw;
-// }
 
 std::ostream& operator<<(std::ostream& os, const Fixed& ref)
 {
@@ -94,33 +94,31 @@ bool Fixed::operator!=(const Fixed& rhs_operand) const
 }
 
 // arithmetic operators
-Fixed Fixed::operator+(const Fixed& rhs_operand)
+Fixed Fixed::operator+(const Fixed& rhs_operand) const
 {
     Fixed new_obj;
     new_obj.setRawBits(getRawBits() + rhs_operand.getRawBits());
     return (new_obj);
 }
 
-Fixed Fixed::operator-(const Fixed& rhs_operand)
+Fixed Fixed::operator-(const Fixed& rhs_operand) const
 {
     Fixed new_obj;
     new_obj.setRawBits(getRawBits() - rhs_operand.getRawBits());
     return (new_obj);
 }
 
-Fixed Fixed::operator*(const Fixed& rhs_operand)
+Fixed Fixed::operator*(const Fixed& rhs_operand) const
 {
     Fixed new_obj;
-    std::cout << "new::value:: " << new_obj.getRawBits() <<std::endl;
-    new_obj.setRawBits(getRawBits() * rhs_operand.getRawBits());
-    std::cout << "new:: " << new_obj.getRawBits() <<std::endl;
+    new_obj.setRawBits((getRawBits() * rhs_operand.getRawBits())/(1 << frc_bits));
     return (new_obj);
 }
 
-Fixed Fixed::operator/(const Fixed& rhs_operand)
+Fixed Fixed::operator/(const Fixed& rhs_operand) const
 {
     Fixed new_obj;
-    new_obj.setRawBits(getRawBits() / rhs_operand.getRawBits());
+    new_obj.setRawBits(((getRawBits()*(1 << frc_bits)) / rhs_operand.getRawBits()));
     return (new_obj);
 }
 
@@ -128,29 +126,29 @@ Fixed Fixed::operator/(const Fixed& rhs_operand)
 // pre-increment/decrement
 Fixed& Fixed::operator++()
 {
-    setRawBits(getRawBits() + episilon.getRawBits());
+    setRawBits(getRawBits() + epsilon.getRawBits());
     return (*this);
 }
 Fixed& Fixed::operator--()
 {
-    setRawBits(getRawBits() - episilon.getRawBits());
+    setRawBits(getRawBits() - epsilon.getRawBits());
     return (*this);
 }
 // post-increment/decrement
 Fixed Fixed::operator++(int)
 {
-    Fixed *old = this;
+    Fixed old = *this;
     operator++();
-    return (*old);
+    return (old);
 }
 Fixed Fixed::operator--(int)
 {
-    Fixed *old = this;
+    Fixed old = *this;
     operator--();
-    return (*old);
+    return (old);
 }
 
-// Range operators(non-punctuation operators)
+// Limiters (non-punctuation operators)
 Fixed& Fixed::min(Fixed& operand_lhs, Fixed& operand_rhs)
 {
     if (operand_lhs < operand_rhs)

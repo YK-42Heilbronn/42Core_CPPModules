@@ -41,9 +41,169 @@ const key word
             - A const member function can be called on both const and non-const objects; a non-const member function cannot be called on a const object.
 */
 
+typedef enum e_ops {
+    GREATER,
+    LESS,
+    GREATER_EQUAL,
+    LESS_EQUAL,
+    EQUAL,
+    NOT_EQUAL,
+    ADD,
+    SUB,
+    MUL,
+    DIV,
+    PRE_INRMT,
+    PRE_DERMT,
+    POST_INRMT,
+    POST_DERMT,
+    MIN,
+    CONST_MIN,
+    MAX,
+    CONST_MAX
+} t_ops;
+
+void test_comparison_operators(Fixed a, Fixed b, t_ops oprtn)
+{
+    bool result;
+    std::string opertn;
+
+    switch (oprtn)
+    {
+        case GREATER:
+            result = (a>b == false);
+            opertn = ">:";
+            break;
+        case LESS:
+            result = (a<b == true);
+            opertn = "<:";
+            break;
+        case GREATER_EQUAL:
+            result = (a>=b == false);
+            opertn = ">=:";
+            break;
+        case LESS_EQUAL:
+            result = (a<=b == true);
+            opertn = "<=:";
+            break;
+        case EQUAL:
+            result = (a==b == false);
+            opertn = "==:";
+            break;
+        case NOT_EQUAL:
+            result = (a!=b == true);
+            opertn = "!=:";
+            break;
+        default:
+            result = false;
+            opertn = "invalid operation is passed";
+    }
+    std::cout << opertn << result << std::endl;
+
+}
+
+void test_arithmetic_operators(Fixed a, Fixed b, t_ops oprtn)
+{
+    bool result;
+    std::string opertn;
+
+    switch (oprtn)
+    {
+        case ADD:
+            result = (a+b == 7);
+            opertn = "+:";
+            break;
+        case SUB:
+            result = (a-b == -3);
+            opertn = "-:";
+            break;
+        case MUL:
+            result = (a*b == 10);
+            opertn = "*:";
+            break;
+        case DIV:
+            result = (a/b == 0.40f);
+            opertn = "/:";
+            break;
+        default:
+            result = false;
+            opertn = "invalid operation is passed";
+    }
+    std::cout << opertn << result << std::endl;
+
+}
+
+void test_compound_operators(Fixed a, Fixed b, t_ops oprtn)
+{
+    bool result;
+    std::string opertn;
+    Fixed a_temp(a);
+    Fixed b_temp(b);
+
+    switch (oprtn)
+    {
+        case PRE_INRMT:
+            result = (++a == a_temp+a_temp.epsilon);
+            opertn = "++n:";
+            break;
+        case PRE_DERMT:
+            result = (--a == a_temp-a_temp.epsilon);
+            opertn = "--n:";
+            break;
+        case POST_INRMT:
+            result = (b++ == b_temp);
+            opertn = "n++:";
+            break;
+        case POST_DERMT:
+            result = (b-- == b_temp);
+            opertn = "n--:";
+            break;
+        default:
+            result = false;
+            opertn = "invalid operation is passed";
+    }
+    std::cout << opertn << result << std::endl;
+
+}
+
+void test_range_limit_operators(Fixed a, Fixed b, t_ops oprtn)
+{
+    bool result;
+    std::string opertn;
+    Fixed a_const(a);
+    Fixed b_const(b);
+
+    switch (oprtn)
+    {
+        case MAX:
+            result = (Fixed::max(a, b) == b);
+            opertn = "max:";
+            break;
+        case MIN:
+            result = (Fixed::min(a, b) == a);
+            opertn = "min:";
+            break;
+        case CONST_MAX:
+            result = (Fixed::max(a_const, b_const) == b_const);
+            opertn = "const_max:";
+            break;
+        case CONST_MIN:
+            result = (Fixed::min(a_const, b_const) == a_const);
+            opertn = "const_min:";
+            break;
+        default:
+            result = false;
+            opertn = "invalid operation is passed";
+    }
+    std::cout << opertn << result << std::endl;
+
+}
+
 int main( void )
 {
+    // subject tests
     Fixed a;
+    Fixed c( 42 );
+    Fixed d( 21 );
     Fixed const b( Fixed( 5.05f ) * Fixed( 2 ) );
     std::cout << a << std::endl;
     std::cout << ++a << std::endl;
@@ -53,17 +213,36 @@ int main( void )
     std::cout << b << std::endl;
     std::cout << Fixed::max( a, b ) << std::endl;
 
+    // comparison
+    Fixed fixed_a(2);
+    Fixed fixed_b(5);
+    std::cout << "comparison test" <<std::endl;
+    test_comparison_operators(fixed_a, fixed_b, GREATER);
+    test_comparison_operators(fixed_a, fixed_b, LESS);
+    test_comparison_operators(fixed_a, fixed_b, GREATER_EQUAL);
+    test_comparison_operators(fixed_a, fixed_b, LESS_EQUAL);
+    test_comparison_operators(fixed_a, fixed_b, EQUAL);
+    test_comparison_operators(fixed_a, fixed_b, NOT_EQUAL);
 
-    // Fixed a(2);
-    // Fixed b(5.05f);
-    // int i1 = 2;
-    // int i2 = 5;
+    // arithmetic
+    std::cout << "arithmetic test" <<std::endl;
+    test_arithmetic_operators(fixed_a, fixed_b, ADD);
+    test_arithmetic_operators(fixed_a, fixed_b, SUB);
+    test_arithmetic_operators(fixed_a, fixed_b, MUL);
+    test_arithmetic_operators(fixed_a, fixed_b, DIV);
 
-    // std::cout << a+b <<std::endl;
-    // std::cout << a++ <<std::endl;
-    // // std::cout << b++ <<std::endl;
-    // std::cout << i1+i2 <<std::endl;
-    // std::cout << i1 <<std::endl;
-    // std::cout << i2 <<std::endl;
+    // compound
+    std::cout << "compound test" <<std::endl;
+    test_compound_operators(fixed_a, fixed_b, PRE_INRMT);
+    test_compound_operators(fixed_a, fixed_b, PRE_DERMT);
+    test_compound_operators(fixed_a, fixed_b, POST_INRMT);
+    test_compound_operators(fixed_a, fixed_b, POST_DERMT);
+
+    // limiters
+    std::cout << "limiters test" <<std::endl;
+    test_range_limit_operators(fixed_a, fixed_b, MIN);
+    test_range_limit_operators(fixed_a, fixed_b, MAX);
+    test_range_limit_operators(fixed_a, fixed_b, CONST_MIN);
+    test_range_limit_operators(fixed_a, fixed_b, CONST_MAX);
     return 0;
 }

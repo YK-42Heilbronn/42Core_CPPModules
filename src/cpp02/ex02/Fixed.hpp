@@ -10,10 +10,10 @@ class Fixed
     private:
         int value;
         static int const frc_bits = 8;
-        static const Fixed episilon;
     public:
+        static const Fixed epsilon;
         // orthodox canonical form
-        Fixed() : value(0) {std::cout << "Default constructor called" <<std::endl;}; // default constructor
+        Fixed() : value(0) {}; // default constructor
         Fixed(const Fixed& ref); // copy constructor
         Fixed& operator= (const Fixed& ref); // copy assignment operator
         ~Fixed(); // destructor
@@ -21,12 +21,13 @@ class Fixed
         Fixed(const int _value);
         Fixed(const float _value);
 
+        int Floatto(const float _value);
+        int Intto(const int _value);
         float toFloat(void) const;
         int toInt(void) const;
 
         int getRawBits(void) const;
         void setRawBits(int const raw);
-        // void setRawBits(int raw);
 
         // operator overloading as class member functions
         // comparison operators (both lhs & rhs are read-only)
@@ -38,10 +39,10 @@ class Fixed
         bool operator!=(const Fixed& rhs_operand) const;
 
         // arithmetic operators (rhs are read-only)
-        Fixed operator+(const Fixed& rhs_operand);
-        Fixed operator-(const Fixed& rhs_operand);
-        Fixed operator*(const Fixed& rhs_operand);
-        Fixed operator/(const Fixed& rhs_operand);
+        Fixed operator+(const Fixed& rhs_operand) const;
+        Fixed operator-(const Fixed& rhs_operand) const;
+        Fixed operator*(const Fixed& rhs_operand) const;
+        Fixed operator/(const Fixed& rhs_operand) const;
 
         // compound operators
         // pre-increment/decrement
@@ -51,7 +52,7 @@ class Fixed
         Fixed operator++(int);
         Fixed operator--(int);
 
-        // Range operators(non-punctuation operators)
+        // limiters (non-punctuation operators)
         static Fixed& min(Fixed& operand_lhs, Fixed& operand_rhs);
         static const Fixed& min(const Fixed& operand_lhs, const Fixed& operand_rhs);
         static Fixed& max(Fixed& operand_lhs, Fixed& operand_rhs);

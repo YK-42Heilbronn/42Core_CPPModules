@@ -1,4 +1,4 @@
-NAME = fixed
+NAME = fixed_ops
 
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
