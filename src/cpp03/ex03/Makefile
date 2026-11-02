@@ -1,4 +1,4 @@
-NAME = claptrap
+NAME = diamondtrap
 
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
