@@ -7,10 +7,10 @@ class ClapTrap
 {
     private:
         std::string name;
-        unsigned int hitPoints;  // health of the claptrap
-        unsigned int energyPoints; // joules need to take active actions like attacking || repairing
+        signed int hitPoints;  // health of the claptrap
+        signed int energyPoints; // joules need to take active actions like attacking || repairing
         unsigned int attackDamage; // tha amount of damage is done on opponent after attack
-    
+
     public:
         ClapTrap(std::string _name);
         ClapTrap(const ClapTrap& ref_obj);
@@ -22,13 +22,13 @@ class ClapTrap
         void beRepaired(unsigned int amount);
 
         std::string getName() const;
-        unsigned int getHitPoints() const;
-        unsigned int getEnergyPoints() const;
+        signed int getHitPoints() const;
+        signed int getEnergyPoints() const;
         unsigned int getAttackDamage() const;
 
         void setName(std::string new_name);
-        void setHitPoints(unsigned int new_hitPoints);
-        void setEnergyPoints(unsigned int new_energyPoints);
+        void setHitPoints(signed int new_hitPoints);
+        void setEnergyPoints(signed int new_energyPoints);
         void setAttackDamage(unsigned int new_attackDamage);
 };
 

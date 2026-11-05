@@ -14,6 +14,9 @@ $(NAME): $(OBJS)
 %.o: %.cpp
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
+mem-checks:
+	valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
+
 clean:
 	@rm -f $(OBJS)
 

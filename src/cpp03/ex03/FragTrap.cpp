@@ -25,16 +25,17 @@ FragTrap::~FragTrap()
 }
 void FragTrap::attack(const std::string& target)
 {
-    if (energyPoints > 0)
+    if (energyPoints > 0 && hitPoints > 0)
     {
         energyPoints--;
         std::cout << MAGENTA << "FragTrap " << name << " attacks " << target <<
         ", causing " << attackDamage << " points of damage!" << RESET <<std::endl;
     }
     else
-        std::cout << "FragTrap " << name << " no EnergyPoints left" <<std::endl;
+        std::cout << "FragTrap " << name << " no EnergyPoints or HitPoints left" <<std::endl;
 }
 void FragTrap::highFivesGuys(void)
 {
-    std::cout << "FragTrap " << name << " is now in Gatekeeper mode!" <<std::endl;
+    std::cout << BLUE << BOLD << "FragTrap " << name
+    << " requests a positive High Fives!" << RESET <<std::endl;
 }

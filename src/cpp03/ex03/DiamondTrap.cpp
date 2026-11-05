@@ -2,7 +2,7 @@
 
 // in the list initialization the order matters
 // Baseclass, Basederivedclass_1, Basederivedclass_2, derivedclass
-DiamondTrap::DiamondTrap(std::string _name):  
+DiamondTrap::DiamondTrap(std::string _name):
     ClapTrap(_name+"_clap_name"),
     ScavTrap(_name),
     FragTrap(_name),
@@ -13,7 +13,7 @@ DiamondTrap::DiamondTrap(std::string _name):
     attackDamage = 30;
     std::cout << GREEN << name << " DiamondTrap Default Constructor Called" << RESET <<std::endl;
 }
-DiamondTrap::DiamondTrap(const DiamondTrap& ref_obj): 
+DiamondTrap::DiamondTrap(const DiamondTrap& ref_obj):
     ClapTrap(ref_obj),
     ScavTrap(ref_obj),
     FragTrap(ref_obj)
@@ -46,7 +46,7 @@ void DiamondTrap::attack(const std::string& target)
 }
 void DiamondTrap::whoAmI()
 {
-    std::cout << BLUE << BOLD << "Diamond Trap is " << getName() 
+    std::cout << BLUE << BOLD << "Diamond Trap is " << getName()
     << MAGENTA << ", its ClapTrap name is " << ClapTrap::getName()
     << RESET <<std::endl;
 }

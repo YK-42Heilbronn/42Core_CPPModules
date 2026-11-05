@@ -25,16 +25,17 @@ ScavTrap::~ScavTrap()
 }
 void ScavTrap::attack(const std::string& target)
 {
-    if (energyPoints > 0)
+    if (energyPoints > 0 && hitPoints > 0)
     {
         energyPoints--;
         std::cout << MAGENTA << "ScavTrap " << name << " attacks " << target <<
         ", causing " << attackDamage << " points of damage!" << RESET <<std::endl;
     }
     else
-        std::cout << "ScavTrap " << name << " no EnergyPoints left" <<std::endl;
+        std::cout << "ScavTrap " << name << " no EnergyPoints or HitPoints left" <<std::endl;
 }
 void ScavTrap::guardGate()
 {
-    std::cout << "FragTrap " << name << " requests a positive High Fives!" <<std::endl;
+    std::cout << BLUE << BOLD << "ScavTrap " << name
+    << " is now in Gatekeeper mode!" << RESET <<std::endl;
 }

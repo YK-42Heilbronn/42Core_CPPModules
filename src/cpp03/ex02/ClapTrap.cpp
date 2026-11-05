@@ -5,7 +5,7 @@ ClapTrap::ClapTrap(std::string _name) : name(_name)
 {
     hitPoints = 10;
     energyPoints = 10;
-    attackDamage = 1;
+    attackDamage = 0;
     std::cout << GREEN << name << " ClapTrap Default Constructor Called" << RESET <<std::endl;
 }
 ClapTrap::ClapTrap(const ClapTrap& ref_obj)
@@ -31,11 +31,11 @@ std::string ClapTrap::getName() const
 {
     return (name);
 }
-unsigned int ClapTrap::getHitPoints() const
+signed int ClapTrap::getHitPoints() const
 {
     return (hitPoints);
 }
-unsigned int ClapTrap::getEnergyPoints() const
+signed int ClapTrap::getEnergyPoints() const
 {
     return (energyPoints);
 }
@@ -48,11 +48,11 @@ void ClapTrap::setName(std::string new_name)
 {
     name = new_name;
 }
-void ClapTrap::setHitPoints(unsigned int new_hitPoints)
+void ClapTrap::setHitPoints(signed int new_hitPoints)
 {
     hitPoints = new_hitPoints;
 }
-void ClapTrap::setEnergyPoints(unsigned int new_energyPoints)
+void ClapTrap::setEnergyPoints(signed int new_energyPoints)
 {
     energyPoints = new_energyPoints;
 }
@@ -65,14 +65,14 @@ void ClapTrap::setAttackDamage(unsigned int new_attackDamage)
 // attack costs 1 energy point
 void ClapTrap::attack(const std::string& target)
 {
-    if (energyPoints > 0)
+    if (energyPoints > 0 && hitPoints > 0)
     {
         energyPoints--;
         std::cout << MAGENTA << "ClapTrap " << name << " attacks " << target <<
         ", causing " << attackDamage << " points of damage!" << RESET <<std::endl;
     }
     else
-        std::cout << "ClapTrap " << name << " no EnergyPoints left" <<std::endl;
+        std::cout << "ClapTrap " << name << " no EnergyPoints or HitPoints left" <<std::endl;
 }
 
 // it loses amount hitpoints
