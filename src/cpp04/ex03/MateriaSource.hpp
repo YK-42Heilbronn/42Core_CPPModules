@@ -1,6 +1,6 @@
 #ifndef MATERIASOURCE_HPP
 #define MATERIASOURCE_HPP
-#include "AMateria.hpp"
+#include "IMateriaSource.hpp"
 
 class MateriaSource : public IMateriaSource
 {
@@ -15,7 +15,7 @@ class MateriaSource : public IMateriaSource
         MateriaSource& operator=(const MateriaSource& ref_obj);
         ~MateriaSource();
 
-        void learnMaterial(AMateria*);
+        void learnMateria(AMateria*);
         AMateria* createMateria(std::string const & type);
 
 };

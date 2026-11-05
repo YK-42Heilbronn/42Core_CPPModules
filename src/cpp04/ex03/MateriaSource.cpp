@@ -28,7 +28,7 @@ MateriaSource::~MateriaSource()
     clean_slots(slots);
     std::cout << "MateriaSource Destructor Called" <<std::endl;
 }
-void Character::clean_slots(AMateria **_slots)
+void MateriaSource::clean_slots(AMateria **_slots)
 {
     int i;
 
@@ -42,7 +42,8 @@ void Character::clean_slots(AMateria **_slots)
 void MateriaSource::learnMateria(AMateria*)
 {
     if (index < 4)
-        slots[index++] = ;
+        // slots[index++] = ;
+        std::cout << "will be implemented" <<std::endl;
 }
 AMateria* MateriaSource::createMateria(std::string const & type)
 {
@@ -51,8 +52,8 @@ AMateria* MateriaSource::createMateria(std::string const & type)
     i = 0;
     while (index < 4 && i <= index)
     {
-        if (type == slots[i].getType())
-            return (slots[i].clone());
+        if (type == slots[i]->getType())
+            return (slots[i]->clone());
     }
     return (0);
 }
