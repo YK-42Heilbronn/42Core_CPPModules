@@ -39,12 +39,17 @@ void MateriaSource::clean_slots(AMateria **_slots)
     }
     delete[] _slots;
 }
-void MateriaSource::learnMateria(AMateria*)
+
+// they are not necessarily unique
+void MateriaSource::learnMateria(AMateria* m)
 {
     if (index < 4)
         // slots[index++] = ;
         std::cout << "will be implemented" <<std::endl;
 }
+
+// available types are: ['cure', 'ice']
+// if type does not match with the passed arg, return 0
 AMateria* MateriaSource::createMateria(std::string const & type)
 {
     int i;

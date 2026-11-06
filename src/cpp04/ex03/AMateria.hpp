@@ -2,7 +2,7 @@
 #define AMATERIA_HPP
 #include <iostream>
 #include <string>
-#include "ICharacter.hpp"
+// #include "ICharacter.hpp"
 
 class ICharacter;
 

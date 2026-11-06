@@ -26,3 +26,4 @@ std::string const & AMateria::getType() const
 {
     return (type);
 }
+
