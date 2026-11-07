@@ -2,22 +2,22 @@
 
 Animal::Animal(): type("Animal")
 {
-    std::cout << "Animal Default Constructor Called" <<std::endl;
+    std::cout << GREEN << "Animal Default Constructor Called" << RESET <<std::endl;
 }
 Animal::Animal(const Animal& ref_obj)
 {
     *this = ref_obj;
-    std::cout << "Animal Copy Constructor Called" <<std::endl;
+    std::cout << GREEN << "Animal Copy Constructor Called" << RESET <<std::endl;
 }
 Animal& Animal::operator=(const Animal& ref_obj)
 {
     type = ref_obj.type;
-    std::cout << "Animal Copy Assignment Operator Called" <<std::endl;
+    std::cout << GREEN << "Animal Copy Assignment Operator Called" << RESET <<std::endl;
     return (*this);
 }
 Animal::~Animal()
 {
-    std::cout << "Animal Destructor Called" <<std::endl;
+    std::cout << GREEN << "Animal Destructor Called" << RESET <<std::endl;
 }
 std::string Animal::getType() const
 {

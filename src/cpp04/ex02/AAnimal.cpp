@@ -2,22 +2,22 @@
 
 AAnimal::AAnimal(): type("AAnimal")
 {
-    std::cout << "AAnimal Default Constructor Called" <<std::endl;
+    std::cout << GREEN << "AAnimal Default Constructor Called" << RESET <<std::endl;
 }
 AAnimal::AAnimal(const AAnimal& ref_obj)
 {
     *this = ref_obj;
-    std::cout << "AAnimal Copy Constructor Called" <<std::endl;
+    std::cout << GREEN << "AAnimal Copy Constructor Called" << RESET <<std::endl;
 }
 AAnimal& AAnimal::operator=(const AAnimal& ref_obj)
 {
     type = ref_obj.type;
-    std::cout << "AAnimal Copy Assignment Operator Called" <<std::endl;
+    std::cout << GREEN << "AAnimal Copy Assignment Operator Called" << RESET <<std::endl;
     return (*this);
 }
 AAnimal::~AAnimal()
 {
-    std::cout << "AAnimal Destructor Called" <<std::endl;
+    std::cout << GREEN << "AAnimal Destructor Called" << RESET <<std::endl;
 }
 std::string AAnimal::getType() const
 {

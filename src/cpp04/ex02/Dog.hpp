@@ -15,6 +15,8 @@ class Dog: public AAnimal
         ~Dog();
 
         void makeSound() const;
+        Brain* getBrain() const;
+        void setBrain(Brain* new_brain);
 };
 
 

@@ -1,10 +1,11 @@
-NAME = animal_brain
+NAME = materia_toystore
 
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
+HEADERS = -I./Materia -I./Character -I./MateriaSource
 
-SRCS = AMateria.cpp Cure.cpp Ice.cpp \
-Character.cpp MateriaSource.cpp main.cpp
+SRCS = Materia/AMateria.cpp Materia/Cure.cpp Materia/Ice.cpp \
+Character/Character.cpp MateriaSource/MateriaSource.cpp main.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
@@ -13,7 +14,7 @@ $(NAME): $(OBJS)
 	@$(CPP) $(OBJS) -o $(NAME)
 
 %.o: %.cpp
-	@$(CPP) $(CPPFLAGS) -c $< -o $@
+	@$(CPP) $(CPPFLAGS) $(HEADERS) -c $< -o $@
 
 clean:
 	@rm -f $(OBJS)
