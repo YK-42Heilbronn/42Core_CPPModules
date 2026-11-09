@@ -14,8 +14,4 @@ class Brain
         ~Brain();
 };
 
-// // Define ANSI Escape Codes for text styling
-// const std::string RESET   = "\033[0m";
-// const std::string YELLOW  = "\033[33m";
-
 #endif

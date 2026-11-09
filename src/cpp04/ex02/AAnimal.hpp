@@ -12,7 +12,7 @@ class AAnimal
         AAnimal();
         AAnimal(const AAnimal& ref_obj);
         AAnimal& operator=(const AAnimal& ref_obj);
-        virtual ~AAnimal(); //= default;
+        virtual ~AAnimal();
 
         std::string getType() const;
         void setType(std::string new_type);

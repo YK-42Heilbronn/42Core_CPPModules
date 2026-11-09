@@ -4,8 +4,6 @@
 #include "Character.hpp"
 #include <cstdarg>
 
-// #include ""
-
 void materia_printer(int flag, int count, ...)
 {
     std::va_list args;
@@ -18,7 +16,6 @@ void materia_printer(int flag, int count, ...)
         if (flag == 1)
         {
             std::cout << "materia ptr:: " << temp << std::endl;
-            // std::cout << ""
         }
         else
         {
@@ -48,8 +45,56 @@ void testing_materia_family()
     a_c->use(charie);
     a_i->use(charie);
 
+    delete a_c;
+    delete a_i;
+    delete a_c_clone;
+    delete a_i_clone;
+
 }
 
+/*  If they try to add a Materia to
+a full inventory, or use/unequip a non-existent Materia, nothing should happen (but bugs
+are still forbidden). */
+void testing_character_methods(Character& store, AMateria* (*a)[4])
+{
+    // --- fill inventory
+    std::cout << RED << "=== 1st batch loading ===" << RESET <<std::endl;
+    store.equip((*a)[0]); // cure 0
+    store.equip((*a)[2]); // ice  1
+    store.print_slots();
+    std::cout << RED << "=== 2st batch loading ===" << RESET <<std::endl;
+    store.equip((*a)[1]); // cure 2
+    store.equip((*a)[3]); // ice  3
+    store.print_slots();
+    // --- overfilling inventory
+    std::cout << RED << "=== full inventory testing ===" << RESET <<std::endl;
+    AMateria* five = new Cure();
+    store.equip(five);
+    std::cout << BLUE << BOLD << "five_adr:: " << five << RESET <<std::endl;
+    store.print_slots();
+    delete five;
+    five = 0;
+    // --- loading & unloading
+    std::cout << RED << "=== unloading & loading ===" << RESET <<std::endl;
+    AMateria* temp;
+    temp = store.get_materia_ptr(2);
+    delete temp;
+    temp = 0;
+    store.unequip(2); // cure
+    store.equip((*a)[3]->clone());
+    store.print_slots();
+    // --- non-existent Materia
+    std::cout << RED << "=== non-existent Materia ===" << RESET <<std::endl;
+    temp = store.get_materia_ptr(2);
+    delete temp;
+    temp = 0;
+    store.unequip(2); // cure
+    std::cout << YELLOW << BOLD << "Before" << RESET <<std::endl;
+    store.print_slots();
+    store.equip(temp);
+    std::cout << YELLOW << BOLD << "After" << RESET <<std::endl;
+    store.print_slots();
+}
 void testing_character()
 {
     Character store("store");
@@ -60,23 +105,17 @@ void testing_character()
     a[2] = new Ice();
     a[3] = new Ice();
 
-    // materia_printer(0, 4, a[0], a[1], a[2], a[3]);
+    materia_printer(0, 4, a[0], a[1], a[2], a[3]);
 
-    store.equip(a[0]); // cure 0
-    store.equip(a[2]); // ice  1
-    // store.print_slots();
-    store.equip(a[1]); // cure 2
-    store.equip(a[3]); // ice  3
-    // store.print_slots();
-    store.unequip(2); // cure
-    store.equip(a[3]->clone());
-    store.print_slots();
+    // --- testing equip/unequip ---
+    testing_character_methods(store, &a);
 
     // --- testing use ---
     Character toy("toy");
 
     store.use(0, toy);
     store.use(1, toy);
+
 }
 
 void testing_materiasource()
@@ -84,29 +123,47 @@ void testing_materiasource()
     MateriaSource src;
     Cure cure;
     Ice ice;
-    src.learnMateria(cure.clone());
-    src.learnMateria(ice.clone());
+    AMateria* temp;
+    AMateria* c;
+    AMateria* i;
 
+    // They are not necessarily unique
+    c = cure.clone();
+    src.learnMateria(c);
+    // src.learnMateria(c);
+    i = ice.clone();
+    src.learnMateria(i);
+    // src.learnMateria(i);
+    // learnMateria adds to slots and it will be destroyed during src object destruction
+
+    std::cout << YELLOW << "=== MateriaSource Slots Duplication Testing ==="
+    << RESET <<std::endl;
     src.print_slots();
 
-    std::cout << src.createMateria("ice") << std::endl;
-    std::cout << src.createMateria("ice") << std::endl;
+    std::cout << CYAN << "=== createMateria returns new AMateria ptrs ==="
+    << RESET <<std::endl;
+    temp = src.createMateria("ice");
+    std::cout << temp << std::endl;
+    delete temp;
+    temp = src.createMateria("ice");
+    std::cout << temp << std::endl;
+    delete temp;
 
-    std::cout << src.createMateria("cure") << std::endl;
-    std::cout << src.createMateria("cure") << std::endl;
+    temp = src.createMateria("cure");
+    std::cout << temp << std::endl;
+    delete temp;
+    temp = src.createMateria("cure");
+    std::cout << temp << std::endl;
+    delete temp;
+
+    temp = src.createMateria("unknown");
+    std::cout << temp << std::endl;
+    // delete temp;
+
+    // delete (src.get_materia_ptr(0));
+    // delete (src.get_materia_ptr(1));
 }
-/* 
-Resources:
-    - 
 
-Questions:
-    - what is deep copy and shallow copy?
-
-Story:
-    - Materia: are toys, currently two types are available [ice, cure]
-    - Character: is the store who loads inventory and sells to people
-    - MateriaSource: is the software who maintains list of toys available in store
-*/
 int main()
 {
     // --- Provide in Subject ---

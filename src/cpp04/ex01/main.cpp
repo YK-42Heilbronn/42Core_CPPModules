@@ -38,6 +38,7 @@ void testing_coping_ways()
     Dog d1;
     Dog d2(d1);
 
+    std::cout << "=== checking brain object ptr addresses are different ===" <<std::endl;
     std::cout << d1.getBrain() << std::endl;
     std::cout << d2.getBrain() << std::endl;
 
@@ -77,22 +78,28 @@ void testing_coping_ways()
 }
 int main()
 {
-    // // --- Given in the Subject ---
-    // const Animal* j = new Dog();
-    // const Animal* i = new Cat();
+    // --- Given in the Subject ---
+    std::cout << "============================\n" <<
+    "======= Subject Tests =======\n" <<
+    "============================\n" << std::endl;
+    const Animal* j = new Dog();
+    const Animal* i = new Cat();
 
-    // std::cout << j->getType() << " " << std::endl;
-    // std::cout << i->getType() << " " << std::endl;
-    // i->makeSound(); //will output the cat sound!
-    // j->makeSound();
+    std::cout << j->getType() << " " << std::endl;
+    std::cout << i->getType() << " " << std::endl;
+    i->makeSound(); //will output the cat sound!
+    j->makeSound();
 
 
-    // delete j;
-    // delete i;
+    delete j;
+    delete i;
 
     // --- Tests ---
-    // testing_coping_ways();
-    // creating_and_testing_animal_array_objects();
-    
+    std::cout << "============================\n" <<
+    "======= Custom Tests =======\n" <<
+    "============================\n" << std::endl;
+    testing_coping_ways();
+    creating_and_testing_animal_array_objects();
+
     return 0;
-} 
+}

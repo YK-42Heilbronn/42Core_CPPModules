@@ -7,7 +7,7 @@ class Cat: public AAnimal
 {
     private:
         Brain* _brain;
-        
+
     public:
         Cat();
         Cat(const Cat& ref_obj);

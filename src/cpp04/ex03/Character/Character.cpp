@@ -14,6 +14,9 @@ Character::Character(const Character& ref_obj)
     // std::cout << RED << "Character Copy Constructor Called"
     // << RESET <<std::endl;
 }
+
+// During copy, the Materias of a Character must be deleted before the new ones are added
+// to their inventory.
 Character& Character::operator=(const Character& ref_obj)
 {
     if (this != &ref_obj)
@@ -32,6 +35,7 @@ Character& Character::operator=(const Character& ref_obj)
     // << RESET <<std::endl;
     return (*this);
 }
+// the Materias must be deleted when a Character is destroyed.
 Character::~Character()
 {
     for(int i=0; i<4; i++)
@@ -42,22 +46,19 @@ Character::~Character()
     // std::cout << RED << "Character Destructor Called"
     // << RESET <<std::endl;
 }
+
 std::string const & Character::getName() const
 {
     return (name);
 }
 
 // In case they try to add
-// a Materia to a full inventory, or use/unequip an unexisting Materia, don’t do anything
-// (but still, bugs are forbidden).
-
-
+// a Materia to a full inventory, or use/unequip an unexisting Materia, don’t do anything (but still, bugs are forbidden).
 // They equip the Materias in the first empty slot
 // they find. This means, in this order: from slot 0 to slot 3.
 void Character::equip(AMateria* m)
 {
-    // std::cout << "equip" <<std::endl;
-    if (m->getType() != "ice" && m->getType() != "cure")
+    if (!m)
         return;
     for(int i =0; i<4; i++)
     {
@@ -68,6 +69,7 @@ void Character::equip(AMateria* m)
         }
     }
 }
+
 // The unequip() member function must NOT delete the Materia!
 void Character::unequip(int idx)
 {
@@ -76,6 +78,7 @@ void Character::unequip(int idx)
         slots[idx] = 0;
     }
 }
+
 void Character::use(int idx, ICharacter& target)
 {
     if (idx < 4 && slots[idx])
@@ -84,12 +87,3 @@ void Character::use(int idx, ICharacter& target)
     }
 }
 
-void Character::print_slots()
-{
-    int i = -1;
-    while (++i < 4)
-    {
-        if (slots[i])
-            std::cout << slots[i] << " || " << slots[i]->getType() << std::endl;
-    }
-}

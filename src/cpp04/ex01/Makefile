@@ -3,7 +3,8 @@ NAME = animal_brain
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = Animal.cpp Cat.cpp Dog.cpp Brain.cpp main.cpp
+SRCS = Animal.cpp Cat.cpp Dog.cpp Brain.cpp main.cpp \
+utils.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
@@ -13,6 +14,9 @@ $(NAME): $(OBJS)
 
 %.o: %.cpp
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
+
+mem-checks:
+	valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
 
 clean:
 	@rm -f $(OBJS)

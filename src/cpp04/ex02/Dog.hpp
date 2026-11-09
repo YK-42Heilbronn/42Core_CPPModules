@@ -7,7 +7,7 @@ class Dog: public AAnimal
 {
     private:
         Brain* _brain;
-        
+
     public:
         Dog();
         Dog(const Dog& ref_obj);

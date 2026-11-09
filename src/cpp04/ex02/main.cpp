@@ -2,6 +2,25 @@
 #include "Cat.hpp"
 #include "Dog.hpp"
 
+// // to execute following piece of code
+// // pure virtual function in the AAnimal needs to be non-pure-virtual
+// void testing_abstract_class()
+// {
+//     AAnimal a;
+//     a.makeSound();
+// }
+
+// by commenting the makeSound in both derived classes
+// and having common behavior defined in the base class
+// do not forget to uncomment hpp file declaration
+// will result the "variable type 'Dog' is an abstract class"
+void testing_derived_classes()
+{
+    Dog d;
+    d.AAnimal::makeSound();
+    d.makeSound();
+}
+
 int main()
 {
     // --- Given in the Subject ---
@@ -16,21 +35,12 @@ int main()
 
     delete j;
     delete i;
-    
+
     // // --- Testing Abstract Class Initialization ---
-    // to execute following piece of code
-    // pure virtual function in the AAnimal needs to be non-pure-virtual
-    // AAnimal a;
-    // a.makeSound();
+    // testing_abstract_class();
 
     // --- Testing Derived Classes ---
-    // by commenting the makeSound in both derived classes
-    // and having common behavior defined in the base class
-    // do not forget to uncomment hpp file declaration
-    // will result the "variable type 'Dog' is an abstract class"
-    Dog d;
-    d.AAnimal::makeSound();
-    d.makeSound();
+    testing_derived_classes();
 
     return 0;
-} 
+}

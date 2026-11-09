@@ -9,7 +9,6 @@ Ice::Ice() : AMateria("ice")
 Ice::Ice(const Ice& ref_obj) : AMateria("ice")
 {
     (void)ref_obj;
-    // *this = ref_obj;
     // std::cout << MAGENTA << "Ice Copy Constructor Called"
     // << RESET <<std::endl;
 }

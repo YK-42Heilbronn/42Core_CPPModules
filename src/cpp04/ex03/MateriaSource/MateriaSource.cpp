@@ -44,6 +44,8 @@ MateriaSource::~MateriaSource()
 // they are not necessarily unique
 void MateriaSource::learnMateria(AMateria* m)
 {
+    if (!m)
+        return;
     for(int i=0; i<4; i++)
     {
         if(!slots[i])
@@ -60,22 +62,10 @@ AMateria* MateriaSource::createMateria(std::string const & type)
 {
     for(int i=0; i<4; i++)
     {
-        // std::cout << type << " in while " << slots[i]->getType() <<std::endl;
-        // std::cout << slots[i] << (type == slots[i]->getType()) <<std::endl;
         if (slots[i] && (type == slots[i]->getType()))
         {
-            // std::cout << "in if" <<std::endl;
             return (slots[i]->clone());
         }
     }
     return (0);
-}
-
-void MateriaSource::print_slots()
-{
-    for(int i=0; i<4; i++)
-    {
-        if (slots[i])
-            std::cout << slots[i]->getType() << std::endl;
-    }
 }

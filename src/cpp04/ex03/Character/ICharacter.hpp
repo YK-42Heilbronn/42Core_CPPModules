@@ -4,8 +4,6 @@
 #include <string>
 #include "AMateria.hpp"
 
-// class AMateria;
-
 class ICharacter
 {
     public:
@@ -15,6 +13,5 @@ class ICharacter
         virtual void unequip(int idx) = 0;
         virtual void use(int idx, ICharacter& target) = 0;
 
-        virtual void print_slots() = 0;
 };
 #endif

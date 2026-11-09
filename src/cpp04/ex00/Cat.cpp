@@ -3,24 +3,24 @@
 Cat::Cat()
 {
     type = "Cat";
-    std::cout << "Cat Default Constructor Called" <<std::endl;
+    std::cout << CYAN << "Cat Default Constructor Called" << RESET <<std::endl;
 }
 Cat::Cat(const Cat& ref_obj)
 {
     *this = ref_obj;
-    std::cout << "Cat Copy Constructor Called" <<std::endl;
+    std::cout << CYAN << "Cat Copy Constructor Called" << RESET <<std::endl;
 }
 Cat& Cat::operator=(const Cat& ref_obj)
 {
     type = ref_obj.type;
-    std::cout << "Cat Copy Assignment Operator Called" <<std::endl;
+    std::cout << CYAN << "Cat Copy Assignment Operator Called" << RESET <<std::endl;
     return (*this);
 }
 Cat::~Cat()
 {
-    std::cout << "Cat Destructor Called" <<std::endl;
+    std::cout << CYAN << "Cat Destructor Called" << RESET <<std::endl;
 }
 void Cat::makeSound() const
 {
-    std::cout << "meow meow!!" <<std::endl;
+    std::cout << CYAN << "meow meow!!" << RESET <<std::endl;
 }
