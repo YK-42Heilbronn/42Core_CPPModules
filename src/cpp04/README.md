@@ -44,7 +44,7 @@ $ make mem-checks
 
 ### Examples
 
-Here’s an example of how to run the philosopher simulation in Bash Shell:
+Here’s an example of how to run the exercises in Bash Shell:
 
 ```bash
 # ex00
